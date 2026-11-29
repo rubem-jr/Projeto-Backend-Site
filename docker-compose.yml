@@ -1,0 +1,49 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+    - "5000:5000"
+    environment:
+    - MONGO_URI=mongodb://mongo:27017/ongdb
+    - FLASK_DEBUG=1
+    volumes:
+      - ./backend:/app
+    command: python app.py
+    depends_on:
+    - mongo
+  frontend:
+    build: ./frontend
+    ports:
+    - "3000:3000"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm start
+    depends_on:
+    - backend
+  mongo:
+    image: mongo:5.0
+    ports:
+    - "27017:27017"
+    volumes:
+    - mongo-data:/data/db
+volumes:
+  mongo-data:
+
+
+#O que está acontecendo aqui:
+#  a) services : Definimos três serviços: backend, frontend e mongo (o banco de dados).
+#  b) build : Especifica o diretório de onde o Docker deve construir o serviço.
+#  c) ports : Define as portas que serão expostas para acesso externo.
+#  d) depends_on : Define dependências, para garantir que um serviço esteja rodando antes do outro.
+#  e) volumes : Cria um volume para persistir os dados do MongoDB.
+
+# Para executar o conteiner: 
+#   * Conferir se o Docker está aberto
+#   * Rodar: docker-compose up --build  || Ou Somente docker-compose up se não houver mudanças no docker file
+#   * http://localhost:3000
+#
+# Para parar o conteiner: "Ctrl + C"
