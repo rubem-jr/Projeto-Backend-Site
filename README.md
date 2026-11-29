@@ -1,4 +1,6 @@
-# DSantos Consultoria – Cadastro de Empresas Parceiras
+# Projeto universitario - Web BackEnd
+
+## DSantos Consultoria – Cadastro de Empresas Parceiras
 
 Aplicação web para divulgar e gerenciar empresas parceiras da DSantos Consultoria. O site tem uma página inicial (hero), uma lista de empresas em cards e um formulário de cadastro, com consulta automática de CNPJ.
 
